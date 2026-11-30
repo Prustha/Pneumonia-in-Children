@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<base target="_top">
+<style>
+:root{color-scheme:light;--ink:#17283e;--sub:#53647a;--line:#e0e8f1;--blue:#245bda;--pale:#edf3fd;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 0,#e8f3ff,transparent 38rem),#f4f7fb;color:var(--ink);font:15px/1.55 "Leelawadee UI",Tahoma,system-ui,sans-serif}
+main{max-width:1240px;margin:auto;padding:32px 28px 52px}.hero{position:relative;isolation:isolate;overflow:hidden;min-height:185px;background:linear-gradient(113deg,#111e3e 6%,#15397b 68%,#2155bc);color:white;border-radius:26px;padding:34px 36px;display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap;box-shadow:0 16px 38px #16376924}
+.hero:before,.hero:after{content:"";position:absolute;z-index:-1;pointer-events:none;border:1px solid #ffffff35;border-radius:50%;width:450px;height:450px;right:-130px;top:-200px}.hero:after{width:375px;height:375px;right:-70px;top:-175px;background:linear-gradient(145deg,transparent,#67a9ff25)}
+h1{font-size:clamp(27px,4vw,44px);line-height:1.17;letter-spacing:-.025em;margin:0 0 10px}h2{font-size:19px;line-height:1.3;margin:0 0 16px}.hero p{color:#d6e4ff;margin:0;overflow-wrap:anywhere}.hero form{flex:none}
+button,select{font:inherit;border-radius:11px;padding:10px 14px;font-weight:650}button{border:0;background:#fff;color:#163a82;cursor:pointer;box-shadow:0 4px 14px #10245133;transition:background .15s}button:hover{background:#e5efff}button:disabled{opacity:.6;cursor:wait}button:focus-visible,select:focus-visible{outline:3px solid #629aff;outline-offset:3px}select{border:1px solid var(--line);color:var(--ink);background:white;max-width:100%;margin-left:6px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:20px 0 15px}.toolbar label{font-weight:650}.status{margin:0;color:var(--sub)}.status.error{color:#a42c25}
+.kpis,.grid{display:grid;gap:16px}.kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}.grid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:20px 22px;min-width:0;box-shadow:0 5px 16px #20365307}.kpis .card{border-top:3px solid var(--accent,#3976ed)}.kpis .card:nth-child(2){--accent:#00877e}.kpis .card:nth-child(3){--accent:#7755cc}.kpis .card:nth-child(4){--accent:#bb681f}.big{display:block;font-size:clamp(26px,4vw,42px);font-weight:750;color:var(--ink);line-height:1.12;margin:8px 0 5px;letter-spacing:-.045em;font-variant-numeric:tabular-nums}small{color:var(--sub)}.scroll{overflow:auto}
+table{width:100%;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}thead th{background:var(--pale);font-size:13px;color:#345275}thead th:first-child{border-radius:8px 0 0 8px}thead th:last-child{border-radius:0 8px 8px 0}td:not(:first-child),th:not(:first-child){text-align:right;white-space:nowrap}tbody tr:last-child td{border-bottom:0}
+.bars{display:grid;gap:10px}.barrow{display:grid;grid-template-columns:minmax(110px,1.4fr) minmax(40px,1fr) 44px;align-items:center;gap:8px}.track{height:8px;background:var(--pale);border-radius:9px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#628cf4,#2e66e2);border-radius:9px}.barrow strong{text-align:right;font-variant-numeric:tabular-nums}.hint{margin:14px 0 0;font-size:13px;color:var(--sub)}
+.trend{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(43px,1fr);gap:4px;overflow-x:auto;padding:6px 1px 8px}.month-col{display:grid;grid-template-rows:148px auto;min-width:0;gap:7px;text-align:center}.month-plot{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;background:repeating-linear-gradient(to top,#e7eef7 0 1px,transparent 1px 37px);border-bottom:1px solid var(--line)}.month-col strong{font-size:12px;color:var(--sub);line-height:18px;font-variant-numeric:tabular-nums}.month-col .fill{width:58%;max-width:32px;border-radius:5px 5px 0 0;background:linear-gradient(#5792fe,#3672e8)}.month-col.active .fill{background:linear-gradient(#17ae9b,#087e77)}.month-col.active strong,.month-col.active small{color:#087e77;font-weight:750}.month-col small{font-size:11px;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:1050px){.grid{grid-template-columns:1fr 1fr}.trend{grid-auto-columns:minmax(39px,1fr)}}
+@media(max-width:800px){main{padding:20px 17px 36px}.hero{padding:26px;min-height:150px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}.card{padding:17px}}
+@media(max-width:390px){.kpis,.grid{gap:10px}.card{padding:13px}.hero{padding:20px}.toolbar{gap:8px}select{margin-left:0}.barrow{grid-template-columns:minmax(92px,1.4fr) minmax(32px,1fr) 41px}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<div><h1>แดชบอร์ดปอดอักเสบในเด็ก</h1><p id="source"></p></div>
+<form id="upload"><input id="file" name="workbook" type="file" accept=".xlsx" hidden><button id="pick" type="button">นำเข้า Excel</button></form>
+</header>
+<div class="toolbar">
+<label for="month">เดือนที่รับบริการ <select id="month"></select></label>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+</div>
+<section class="kpis" aria-label="ตัวชี้วัด" id="kpis"></section>
+<div class="grid">
+<section class="card"><h2>จำนวนผู้รับบริการรายเดือน</h2><div id="trend" class="trend"></div></section>
+<section class="card"><h2>ผลลัพธ์การดูแล</h2><div id="outcomes" class="bars"></div><h2 style="margin-top:20px">จำนวนผู้รับบริการตามเพศ</h2><div id="sex" class="bars"></div></section>
+<section class="card"><h2>ผลประเมินตามความรุนแรง</h2><div id="severity" class="scroll"></div></section>
+<section class="card"><h2>ภาวะแทรกซ้อนตามกระบวนการดูแล</h2><div id="process" class="scroll"></div><p class="hint">อัตราภาวะแทรกซ้อนคิดจากรายการที่ระบุว่ามีหรือไม่มีภาวะแทรกซ้อนในแต่ละกลุ่ม</p></section>
+</div>
+</main>
+<script>
+const seed = {"trend":[["2025-01",171],["2025-02",180],["2025-03",186],["2025-04",194],["2025-05",177],["2025-06",179],["2025-07",197],["2025-08",194],["2025-09",168],["2025-10",199],["2025-11",190],["2025-12",179]],"all":{"total":2214,"age":7.425925925925926,"days":2.56323396567299,"returnYes":155,"followUp":2083,"sex":[["หญิง",1122],["ชาย",1092]],"outcomes":[["จำหน่าย/สิ้นสุดบริการ",2083],["ส่งต่อ",129],["เสียชีวิต",2]],"severity":[["น้อย",1235,95.50631578947365,37.35546558704452],["ปานกลาง",695,89.9461870503597,38.47424460431655],["มาก",284,84.16443661971833,39.6450704225352]],"process":[["ครบ",1851,105,1851],["ไม่ครบ",363,57,363]]},"months":{"2025-01":{"total":171,"age":7.035087719298246,"days":2.5964912280701755,"returnYes":11,"followUp":163,"sex":[["หญิง",94],["ชาย",77]],"outcomes":[["จำหน่าย/สิ้นสุดบริการ",163],["ส่งต่อ",8]],"severity":[["น้อย",98,95.50306122448984,37.33571428571429],["ปานกลาง",53,89.9075471698113,38.47735849056603],["มาก",20,84.46,39.595]],"process":[["ครบ",144,9,144],["ไม่ครบ",27,2,27]]},"2025-02":{"total":180,"age":7.8,"days":2.7666666666666666,"returnYes":9,"followUp":167,"sex":[["หญิง",96],["ชาย",84]],"outcomes":[["จำหน่าย/สิ้นสุดบริการ",167],["ส่งต่อ",13]],"severity":[["น้อย",98,95.4142857142857,37.37653061224488],["ปานกลาง",51,89.97254901960781,38.42941176470587],["มาก",31,84.12903225806454,39.59354838709675]],"process":[["ครบ",147,7,147],["ไม่ครบ",33,7,33]]},"2025-03":{"total":186,"age":7.489247311827957,"days":2.564516129032258,"returnYes":11,"followUp":172,"sex":[["หญิง",94],["ชาย",92]],"outcomes":[["จำหน่าย/สิ้นสุดบริการ",172],["ส่งต่อ",14]],"severity":[["น้อย",100,95.58300000000001,37.326],["ปานกลาง",54,89.86296296296297,38.49074074074075],["มาก",32,84.17812500000002,39.637499999999996]],"process":[["ครบ",152,7,152],["ไม่ครบ",34,4,34]]},"2025-04":{"total":194,"age":7.355670103092783,"days":2.5463917525773194,"returnYes":17,"followUp":183,"sex":[["ชาย",100],["หญิง",94]],"outcomes":[["จำหน่าย/สิ้นสุดบริการ",183],["ส่งต่อ",10],["เสียชีวิต",1]],"severity":[["น้อย",120,95.52583333333337,37.368333333333325],["ปานกลาง",55,89.85818181818183,38.32181818181819],["มาก",19,83.5263157894737,39.599999999999994]],"process":[["ครบ",167,9,167],["ไม่ครบ",27,3,27]]},"2025-05":{"total":177,"age":6.988700564971752,"days":2.4350282485875705,"returnYes":9,"followUp":164,"sex":[["หญิง",89],["ชาย",88]],"outcomes":[["จำหน่าย/สิ้นสุดบริการ",164],["ส่งต่อ",12],["เสียชีวิต",1]],"severity":[["น้อย",100,95.58599999999998,37.246],["ปานกลาง",52,89.46538461538465,38.42307692307692],["มาก",25,84.196,39.548]],"process":[["ครบ",142,11,142],["ไม่ครบ",35,5,35]]},"2025-06":{"total":179,"age":7.067039106145251,"days":2.5754189944134076,"returnYes":15,"followUp":175,"sex":[["หญิง",93],["ชาย",86]],"outcomes":[["จำหน่าย/สิ้นสุดบริการ",175],["ส่งต่อ",4]],"severity":[["น้อย",90,95.02777777777776,37.377777777777766],["ปานกลาง",69,90.09710144927536,38.527536231884056],["มาก",20,84.20500000000001,39.76]],"process":[["ครบ",151,4,151],["ไม่ครบ",28,3,28]]},"2025-07":{"total":197,"age":7.898477157360406,"days":2.5380710659898478,"returnYes":16,"followUp":185,"sex":[["ชาย",119],["หญิง",78]],"outcomes":[["จำหน่าย/สิ้นสุดบริการ",185],["ส่งต่อ",12]],"severity":[["น้อย",112,95.85535714285713,37.27767857142857],["ปานกลาง",64,90.05156250000003,38.60156249999999],["มาก",21,83.32380952380953,39.60000000000001]],"process":[["ครบ",169,13,169],["ไม่ครบ",28,3,28]]},"2025-08":{"total":194,"age":7.61340206185567,"days":2.7010309278350517,"returnYes":14,"followUp":179,"sex":[["ชาย",100],["หญิง",94]],"outcomes":[["จำหน่าย/สิ้นสุดบริการ",179],["ส่งต่อ",15]],"severity":[["น้อย",104,95.80192307692309,37.27307692307692],["ปานกลาง",66,90.47727272727273,38.451515151515146],["มาก",24,85.11249999999998,39.72083333333334]],"process":[["ครบ",164,8,164],["ไม่ครบ",30,7,30]]},"2025-09":{"total":168,"age":7.75,"days":2.7142857142857144,"returnYes":10,"followUp":161,"sex":[["ชาย",89],["หญิง",79]],"outcomes":[["จำหน่าย/สิ้นสุดบริการ",161],["ส่งต่อ",7]],"severity":[["น้อย",82,95.87804878048782,37.40365853658536],["ปานกลาง",60,90.10333333333332,38.56666666666665],["มาก",26,84.04999999999998,39.77307692307693]],"process":[["ครบ",137,10,137],["ไม่ครบ",31,4,31]]},"2025-10":{"total":199,"age":7.552763819095477,"days":2.351758793969849,"returnYes":14,"followUp":190,"sex":[["หญิง",121],["ชาย",78]],"outcomes":[["จำหน่าย/สิ้นสุดบริการ",190],["ส่งต่อ",9]],"severity":[["น้อย",117,95.08632478632472,37.44017094017094],["ปานกลาง",63,89.74126984126988,38.48253968253968],["มาก",19,84.31052631578947,39.56315789473684]],"process":[["ครบ",169,11,169],["ไม่ครบ",30,5,30]]},"2025-11":{"total":190,"age":6.757894736842105,"days":2.3210526315789473,"returnYes":13,"followUp":180,"sex":[["หญิง",97],["ชาย",93]],"outcomes":[["จำหน่าย/สิ้นสุดบริการ",180],["ส่งต่อ",10]],"severity":[["น้อย",114,95.32807017543861,37.403508771929836],["ปานกลาง",54,90.35185185185182,38.43703703703704],["มาก",22,84.10000000000001,39.61818181818181]],"process":[["ครบ",164,7,164],["ไม่ครบ",26,7,26]]},"2025-12":{"total":179,"age":7.76536312849162,"days":2.6871508379888267,"returnYes":16,"followUp":164,"sex":[["หญิง",93],["ชาย",86]],"outcomes":[["จำหน่าย/สิ้นสุดบริการ",164],["ส่งต่อ",15]],"severity":[["น้อย",100,95.54199999999997,37.43699999999998],["ปานกลาง",54,89.28703703703701,38.43518518518519],["มาก",25,84.236,39.716]],"process":[["ครบ",145,9,145],["ไม่ครบ",34,7,34]]}}};
+const byId = id => document.getElementById(id);
+const month = byId('month');
+const integer = new Intl.NumberFormat('th-TH');
+const decimal = new Intl.NumberFormat('th-TH',{maximumFractionDigits:2,minimumFractionDigits:1});
+const monthFormat = new Intl.DateTimeFormat('th-TH',{month:'short',year:'numeric',timeZone:'UTC'});
+const monthText = key => monthFormat.format(new Date(key+'-01T00:00:00Z'));
+const number = value => value === null ? '—' : decimal.format(value);
+const percent = (n,d) => d ? number(100*n/d)+'%' : '—';
+let data;
+function el(tag,text,cls){
+  const node=document.createElement(tag);
+  if(text!==undefined) node.textContent=text;
+  if(cls) node.className=cls;
+  return node;
+}
+function bars(id, items, max, selected) {
+  byId(id).replaceChildren(...items.map(([key,label,count])=>{
+    const row=el('div',undefined,'barrow'+(key===selected?' active':''));
+    const track=el('div',undefined,'track');
+    const fill=el('div',undefined,'fill');
+    fill.style.width=(max?100*count/max:0)+'%';
+    track.append(fill);
+    row.append(el('span',label),track,el('strong',integer.format(count)));
+    return row;
+  }));
+}
+function trendChart(items, selected) {
+  const max = Math.max(1, ...items.map(([, count]) => count));
+  byId('trend').replaceChildren(...items.map(([key, count]) => {
+    const col = el('div', undefined, 'month-col' + (key === selected ? ' active' : ''));
+    const plot = el('div', undefined, 'month-plot');
+    const bar = el('div', undefined, 'fill');
+    bar.style.height = (100 * count / max * .78) + '%';
+    plot.append(el('strong', integer.format(count)), bar);
+    col.append(plot, el('small', monthText(key)));
+    return col;
+  }));
+}
+
+function table(id, headings, rows) {
+  const table=el('table');
+  const head=table.createTHead().insertRow();
+  headings.forEach(text=>{const th=el('th',text);th.scope='col';head.append(th);});
+  const body=table.createTBody();
+  rows.forEach(values=>{const row=body.insertRow();values.forEach(value=>row.append(el('td',value)));});
+  byId(id).replaceChildren(table);
+}
+function render(){
+  const selected=month.value;
+  const stats=selected?data.months[selected]:data.all;
+  byId('kpis').replaceChildren(...[
+    ['ผู้รับบริการ',integer.format(stats.total),'ราย'],
+    ['อายุเฉลี่ย',number(stats.age),'ปี'],
+    ['ระยะเวลารับบริการเฉลี่ย',number(stats.days),'วัน'],
+    ['กลับมาภายใน 30 วัน',percent(stats.returnYes,stats.followUp),integer.format(stats.returnYes)+' จาก '+integer.format(stats.followUp)+' รายที่ติดตาม']
+  ].map(([label,value,note])=>{
+    const card=el('article',undefined,'card');
+    card.append(el('div',label),el('strong',value,'big'),el('small',note));
+    return card;
+  }));
+  trendChart(data.trend, selected);
+  for(const key of ['outcomes','sex']) bars(key,stats[key].map(([name,count])=>[name,name,count]),stats.total);
+  table('severity',['ความรุนแรง','จำนวน','SpO₂ เฉลี่ย','อุณหภูมิเฉลี่ย'],stats.severity.map(([name,n,spo2,temp])=>
+    [name,integer.format(n),spo2===null?'—':number(spo2)+'%',temp===null?'—':number(temp)+' °C']));
+  table('process',['กระบวนการดูแล','จำนวน','พบ / ระบุผล','อัตรา'],stats.process.map(([name,n,yes,known])=>
+    [name,integer.format(n),integer.format(yes)+' / '+integer.format(known),percent(yes,known)]));
+}
+function load(summary, name){
+  data=summary;
+  byId('source').textContent=name;
+  month.replaceChildren(new Option('ทุกเดือน',''),...data.trend.map(([key])=>new Option(monthText(key),key)));
+  render();
+}
+function status(message, error=false){
+  byId('status').textContent=message;
+  byId('status').classList.toggle('error',error);
+}
+month.addEventListener('change',render);
+const file=byId('file'), pick=byId('pick'), form=byId('upload');
+pick.addEventListener('click',()=>file.click());
+form.addEventListener('submit',event=>event.preventDefault());
+file.addEventListener('change',()=>{
+  const selected=file.files[0];
+  if(!selected) return;
+  if(!/\.xlsx$/i.test(selected.name)||selected.size>10*1024*1024){
+    status('กรุณาเลือกไฟล์ .xlsx ขนาดไม่เกิน 10 MB',true);file.value='';return;
+  }
+  if(!window.google?.script?.run){
+    status('เปิดแดชบอร์ดผ่าน URL ของ Apps Script เพื่ออัปโหลดไฟล์',true);file.value='';return;
+  }
+  pick.disabled=true;
+  status('กำลังนำเข้าและคำนวณข้อมูล…');
+  const finish=()=>{pick.disabled=false;file.value='';};
+  google.script.run.withSuccessHandler(result=>{
+    load(result.summary,result.name);status('นำเข้าสำเร็จสำหรับหน้าที่เปิดอยู่');finish();
+  }).withFailureHandler(error=>{
+    status('นำเข้าไม่สำเร็จ · '+(error.message||'โปรดลองอีกครั้ง'),true);finish();
+  }).importExcel(form);
+});
+load(seed,'ข้อมูลจำลองจากไฟล์ต้นฉบับ · ปี 2568');
+if (window.google?.script?.run) {
+  pick.disabled = true;
+  status('กำลังอ่าน Google Sheets…');
+  google.script.run.withSuccessHandler(result => {
+    if (result) load(result.summary, result.name);
+    pick.disabled = false;
+    status('');
+  }).withFailureHandler(error => {
+    pick.disabled = false;
+    status('อ่าน Google Sheets ไม่สำเร็จ · ' + error.message, true);
+  }).getSheetDashboard();
+}
+</script>
+</body>
+</html>
+
+
